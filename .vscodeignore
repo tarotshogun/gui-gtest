@@ -1,0 +1,24 @@
+# VCS and metadata
+.git/**
+.gitignore
+.devcontainer/**
+.vscode/**
+.idea/**
+
+# Build outputs and caches
+bazel-*/**
+build/**
+
+# Secrets and local env files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.kubeconfig
+
+# Local noise
+.DS_Store

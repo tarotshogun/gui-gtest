@@ -1,0 +1,48 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "math_utils",
+    srcs = ["srcs/math_utils.cpp"],
+    hdrs = ["includes/math_utils.hpp"],
+    includes = ["includes"],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "args_parser",
+    testonly = True,
+    srcs = glob(["test/args_parser/*.cpp"]),
+    hdrs = glob(["test/args_parser/*.hpp"]),
+    includes = ["test/args_parser"],
+    visibility = ["//visibility:private"],
+)
+
+cc_test(
+    name = "math_utils_test",
+    srcs = [
+        "test/math_utils_test.cpp",
+        "test/test_main.cpp",
+        "test/test_args.hpp",
+    ],
+    deps = [
+        "@googletest//:gtest",
+        ":math_utils",
+        ":args_parser",
+    ],
+)
+
+cc_binary(
+    name = "math_utils_test_bin",
+    testonly = True,
+    srcs = [
+        "test/math_utils_test.cpp",
+        "test/test_main.cpp",
+        "test/test_args.hpp",
+    ],
+    deps = [
+        "@googletest//:gtest",
+        ":math_utils",
+        ":args_parser",
+    ],
+    linkstatic = True,
+)

@@ -1,0 +1,27 @@
+# VCS
+.git
+.gitignore
+
+# Bazel outputs/cache symlinks in workspace
+bazel-*
+
+# Local build artifacts
+build/
+
+# Dev container/editor metadata not needed in image
+.devcontainer/
+.vscode/
+.idea/
+
+# OS noise
+.DS_Store
+
+# Environment/secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer

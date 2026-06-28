@@ -1,0 +1,9 @@
+# Allow both WORKSPACE and MODULE.bazel to coexist
+# This enables backward compatibility with WORKSPACE-based dependencies
+# For now, disable strict dependency checking to allow WORKSPACE dependencies
+build --check_direct_dependencies=off
+test --check_direct_dependencies=off
+
+# Bazel 9 migration: autoload C++ rules used by legacy BUILD files.
+common --incompatible_autoload_externally=cc_binary,cc_library,cc_test
+

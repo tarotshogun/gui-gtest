@@ -1,0 +1,17 @@
+{
+  "name": "gui-gtest",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "gtest",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  }
+}

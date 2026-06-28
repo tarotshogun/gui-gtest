@@ -1,0 +1,14 @@
+services:
+  gtest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USERNAME: ${USERNAME:-devuser}
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
